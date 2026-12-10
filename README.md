@@ -8,6 +8,26 @@ input_videos/junction.mp4  ──►  outputs/junction/annotated.mp4   (boxes + 
                                 outputs/junction/vehicles.csv    (id, type, plate, frames seen)
 ```
 
+## Setup (once)
+
+Needs **Python 3.10+** (tested on 3.13) and **Git**. A GPU is not required.
+
+```powershell
+git clone https://github.com/reddyvarun949-cyber/TrafficVision-AI.git
+cd TrafficVision-AI
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt       # ~1-2 GB (PyTorch), takes a few minutes
+```
+
+If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+The first run also downloads the EasyOCR text model (~100 MB), so it needs internet.
+
+**Videos are not included in the repo.** Put your own traffic videos (`.mp4`, `.avi`, `.mov`, `.mkv`, `.m4v`, `.wmv`)
+in `input_videos/`. Free test clips: Pexels [34185651](https://www.pexels.com/video/34185651/) (Kolkata, plates readable)
+and [35262212](https://www.pexels.com/video/35262212/) (Delhi). Plates are only read when the camera is close enough:
+the plate must be about 50 px wide or more in the frame.
+
 ## Run
 
 ```powershell
@@ -24,7 +44,7 @@ project's `.venv` Python if you launch it with a different one.
 Videos with an up-to-date `annotated.mp4` are skipped. Ctrl+C stops early and keeps
 `annotated.partial.mp4`; that video is redone on the next run.
 
-**Fresh machine:** `python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt`
+The first warnings printed by PyTorch/EasyOCR (`UserWarning: ... quantize_per_tensor`, `pin_memory`) are harmless.
 
 ## How it works (`app.py`, one file)
 
