@@ -1,0 +1,5 @@
+opencv-python>=4.8
+ultralytics>=8.3        # YOLO vehicle + plate detection, ByteTrack tracking
+lap>=0.5                # needed by the ByteTrack tracker
+easyocr>=1.7            # plate reading
+imageio-ffmpeg>=0.5     # H.264 output that plays in browsers / VS Code

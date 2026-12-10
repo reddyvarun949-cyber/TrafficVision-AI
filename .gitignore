@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.backup_v1/
+outputs/
+input_videos/*
+!input_videos/.gitkeep
